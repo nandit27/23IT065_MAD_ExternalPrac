@@ -102,7 +102,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
 
   @override
   Widget build(BuildContext context) {
-    if (!_isAuthenticated) return const Scaffold(backgroundColor: AppTheme.background);
+    if (!_isAuthenticated) return Scaffold(backgroundColor: Theme.of(context).colorScheme.background);
 
     final appointments = ref.watch(appointmentsProvider);
     final queueState = ref.watch(queueProvider);
@@ -117,12 +117,10 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
     final completed = todayAppts.where((a) => a.status == AppointmentStatus.completed).length;
 
     return Scaffold(
-      backgroundColor: AppTheme.background,
       body: CustomScrollView(
         slivers: [
           SliverAppBar.large(
             title: const Text('Command Center'),
-            backgroundColor: AppTheme.background,
             actions: [
               IconButton(
                 icon: const Icon(Icons.power_settings_new_rounded, color: AppTheme.error),
@@ -138,17 +136,21 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                 // Quick Metrics
                 Row(
                   children: [
-                    _adminMetricCard('TOTAL', '$totalToday', AppTheme.primary),
+                    _adminMetricCard(context, 'TOTAL', '$totalToday', AppTheme.primary)
+                        .animate().fadeIn(delay: 100.ms).slideY(begin: 0.1, end: 0),
                     const SizedBox(width: 12),
-                    _adminMetricCard('ACTIVE', '$inQueue', AppTheme.accent),
+                    _adminMetricCard(context, 'ACTIVE', '$inQueue', AppTheme.accent)
+                        .animate().fadeIn(delay: 200.ms).slideY(begin: 0.1, end: 0),
                     const SizedBox(width: 12),
-                    _adminMetricCard('DONE', '$completed', AppTheme.success),
+                    _adminMetricCard(context, 'DONE', '$completed', AppTheme.success)
+                        .animate().fadeIn(delay: 300.ms).slideY(begin: 0.1, end: 0),
                   ],
                 ),
                 const SizedBox(height: 32),
                 
                 // Queue Control Panel
-                Text('Queue Control', style: Theme.of(context).textTheme.headlineMedium),
+                Text('Queue Control', style: Theme.of(context).textTheme.headlineMedium)
+                    .animate().fadeIn(delay: 400.ms),
                 const SizedBox(height: 20),
                 Container(
                   padding: const EdgeInsets.all(32),
@@ -169,7 +171,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                       Text(
                         '#${queueState.currentToken}',
                         style: GoogleFonts.plusJakartaSans(color: Colors.white, fontSize: 72, fontWeight: FontWeight.w800),
-                      ),
+                      ).animate(key: ValueKey(queueState.currentToken)).scale(duration: 400.ms, curve: Curves.elasticOut),
                       const SizedBox(height: 32),
                       Row(
                         children: [
@@ -243,7 +245,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                       ),
                     ],
                   ),
-                ),
+                ).animate().fadeIn(delay: 500.ms).scale(duration: 400.ms, curve: Curves.backOut),
                 const SizedBox(height: 40),
                 
                 // Appointments List
@@ -256,7 +258,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                       child: const Text('View All'),
                     ),
                   ],
-                ),
+                ).animate().fadeIn(delay: 600.ms),
                 const SizedBox(height: 16),
               ]),
             ),
@@ -270,7 +272,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                   return _AdminAppointmentCard(
                     key: ValueKey(appt.appointmentId),
                     appointment: appt,
-                  );
+                  ).animate().fadeIn(delay: (700 + (index * 50)).ms).slideX(begin: 0.1, end: 0);
                 },
                 childCount: todayAppts.length,
               ),
@@ -282,20 +284,20 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
     );
   }
 
-  Widget _adminMetricCard(String label, String value, Color color) {
+  Widget _adminMetricCard(BuildContext context, String label, String value, Color color) {
     return Expanded(
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 24),
         decoration: BoxDecoration(
-          color: AppTheme.surface,
+          color: Theme.of(context).colorScheme.surface,
           borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: AppTheme.textSecondary.withOpacity(0.05)),
+          border: Border.all(color: Theme.of(context).colorScheme.onSurface.withOpacity(0.05)),
         ),
         child: Column(
           children: [
             Text(value, style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: color)),
             const SizedBox(height: 4),
-            Text(label, style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: AppTheme.textSecondary, letterSpacing: 1)),
+            Text(label, style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: Theme.of(context).colorScheme.onSurface.withOpacity(0.5), letterSpacing: 1)),
           ],
         ),
       ),
