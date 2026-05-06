@@ -54,7 +54,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
             ),
             const SizedBox(height: 40),
             Text('Admin Access', style: Theme.of(context).textTheme.displayMedium)
-                .animate().fadeIn().scale(duration: 400.ms, curve: Curves.backOut),
+                .animate().fadeIn().scale(duration: 400.ms, curve: Curves.easeOutBack),
             const SizedBox(height: 12),
             Text('Security verification required', style: TextStyle(color: Theme.of(context).colorScheme.onSurface.withOpacity(0.6))),
             const SizedBox(height: 48),
@@ -245,7 +245,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                       ),
                     ],
                   ),
-                ).animate().fadeIn(delay: 500.ms).scale(duration: 400.ms, curve: Curves.backOut),
+                ).animate().fadeIn(delay: 500.ms).scale(duration: 400.ms, curve: Curves.easeOutBack),
                 const SizedBox(height: 40),
                 
                 // Appointments List
@@ -318,9 +318,9 @@ class _AdminAppointmentCard extends ConsumerWidget {
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: AppTheme.surface,
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: AppTheme.textSecondary.withOpacity(0.05)),
+        border: Border.all(color: Theme.of(context).colorScheme.onSurface.withOpacity(0.05)),
       ),
       child: Column(
         children: [
@@ -330,13 +330,13 @@ class _AdminAppointmentCard extends ConsumerWidget {
                 width: 48,
                 height: 48,
                 decoration: BoxDecoration(
-                  color: AppTheme.background,
+                  color: Theme.of(context).colorScheme.background,
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: Center(
                   child: Text(
                     '#${appointment.queuePosition}',
-                    style: const TextStyle(fontWeight: FontWeight.w800, color: AppTheme.primary),
+                    style: TextStyle(fontWeight: FontWeight.w800, color: Theme.of(context).colorScheme.primary),
                   ),
                 ),
               ),
@@ -346,7 +346,7 @@ class _AdminAppointmentCard extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(appointment.name, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
-                    Text(appointment.serviceType, style: const TextStyle(color: AppTheme.textSecondary, fontSize: 12)),
+                    Text(appointment.serviceType, style: TextStyle(color: Theme.of(context).colorScheme.onSurface.withOpacity(0.6), fontSize: 12)),
                   ],
                 ),
               ),
@@ -358,7 +358,7 @@ class _AdminAppointmentCard extends ConsumerWidget {
             Row(
               children: [
                 if (appointment.status == AppointmentStatus.inProgress)
-                  _adminAction(Icons.check_rounded, 'DONE', AppTheme.success, () async {
+                  _adminAction(context, Icons.check_rounded, 'DONE', AppTheme.success, () async {
                     await ref.read(appointmentsProvider.notifier).updateAppointmentStatus(appointment.appointmentId, AppointmentStatus.completed);
                     if (context.mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
@@ -367,7 +367,7 @@ class _AdminAppointmentCard extends ConsumerWidget {
                     }
                   }),
                 if (appointment.status == AppointmentStatus.scheduled) ...[
-                  _adminAction(Icons.play_arrow_rounded, 'START', AppTheme.accent, () async {
+                  _adminAction(context, Icons.play_arrow_rounded, 'START', AppTheme.accent, () async {
                     await ref.read(appointmentsProvider.notifier).updateAppointmentStatus(appointment.appointmentId, AppointmentStatus.inProgress);
                     if (context.mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
@@ -376,12 +376,12 @@ class _AdminAppointmentCard extends ConsumerWidget {
                     }
                   }),
                   const SizedBox(width: 8),
-                  _adminAction(Icons.calendar_month_rounded, 'RESCHED', AppTheme.warning, () {
+                  _adminAction(context, Icons.calendar_month_rounded, 'RESCHED', AppTheme.warning, () {
                     _showRescheduleDialog(context, ref, appointment);
                   }),
                 ],
                 const SizedBox(width: 8),
-                _adminAction(Icons.close_rounded, 'CANCEL', AppTheme.error, () async {
+                _adminAction(context, Icons.close_rounded, 'CANCEL', AppTheme.error, () async {
                   await ref.read(appointmentsProvider.notifier).updateAppointmentStatus(appointment.appointmentId, AppointmentStatus.cancelled);
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
@@ -486,7 +486,7 @@ class _AdminAppointmentCard extends ConsumerWidget {
     );
   }
 
-  Widget _adminAction(IconData icon, String label, Color color, VoidCallback onTap) {
+  Widget _adminAction(BuildContext context, IconData icon, String label, Color color, VoidCallback onTap) {
     return Expanded(
       child: InkWell(
         onTap: onTap,
@@ -502,7 +502,7 @@ class _AdminAppointmentCard extends ConsumerWidget {
             children: [
               Icon(icon, size: 18, color: color),
               const SizedBox(height: 4),
-              Text(label, style: TextStyle(color: color, fontSize: 9, fontWeight: FontWeight.w800)),
+              Text(label, style: TextStyle(color: color, fontSize: 10, fontWeight: FontWeight.w800)),
             ],
           ),
         ),

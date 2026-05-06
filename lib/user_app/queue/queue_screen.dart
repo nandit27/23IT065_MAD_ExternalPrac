@@ -125,10 +125,10 @@ class _QueueScreenState extends ConsumerState<QueueScreen> {
                           currentAppt.appointmentId,
                           style: const TextStyle(color: Colors.white70, fontSize: 12, letterSpacing: 1),
                         ),
-                      ),
-                    ],
-                  ),
-                ).animate().fadeIn().scale(duration: 400.ms, curve: Curves.backOut),
+                     ),
+                   ],
+                 ),
+               ).animate().fadeIn().scale(duration: 400.ms, curve: Curves.easeOutBack),
                 const SizedBox(height: 32),
                 
                 // Now Serving Section

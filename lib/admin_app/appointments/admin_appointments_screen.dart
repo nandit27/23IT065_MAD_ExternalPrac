@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/providers/appointments_provider.dart';
 import '../../core/models/appointment.dart';
@@ -13,19 +14,27 @@ class AdminAppointmentsScreen extends ConsumerWidget {
     final appointments = ref.watch(appointmentsProvider);
 
     return Scaffold(
-      backgroundColor: AppTheme.background,
       appBar: AppBar(
         title: const Text('All Appointments'),
-        backgroundColor: AppTheme.background,
       ),
       body: appointments.isEmpty
-          ? const Center(child: Text('No appointments found'))
+          ? Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(Icons.event_busy_rounded, size: 64, color: Theme.of(context).colorScheme.onSurface.withOpacity(0.2)),
+                  const SizedBox(height: 16),
+                  const Text('No appointments found'),
+                ],
+              ).animate().fadeIn(),
+            )
           : ListView.builder(
               padding: const EdgeInsets.all(24),
               itemCount: appointments.length,
               itemBuilder: (context, index) {
                 final appt = appointments[index];
-                return _AdminApptListItem(appointment: appt);
+                return _AdminApptListItem(appointment: appt)
+                    .animate().fadeIn(delay: (index * 50).ms).slideX(begin: 0.1, end: 0);
               },
             ),
     );
@@ -43,9 +52,9 @@ class _AdminApptListItem extends ConsumerWidget {
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: AppTheme.surface,
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppTheme.textSecondary.withOpacity(0.05)),
+        border: Border.all(color: Theme.of(context).colorScheme.onSurface.withOpacity(0.05)),
       ),
       child: Row(
         children: [
@@ -55,7 +64,7 @@ class _AdminApptListItem extends ConsumerWidget {
               Text(appointment.name, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
               Text(
                 '${DateFormat('MMM d').format(appointment.date)} • ${appointment.timeSlot}',
-                style: const TextStyle(color: AppTheme.textSecondary, fontSize: 12),
+                style: TextStyle(color: Theme.of(context).colorScheme.onSurface.withOpacity(0.6), fontSize: 12),
               ),
               Text(
                 'Status: ${appointment.status.name.toUpperCase()}',

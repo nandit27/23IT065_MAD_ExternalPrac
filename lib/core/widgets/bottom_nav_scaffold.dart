@@ -23,10 +23,10 @@ class BottomNavScaffold extends StatelessWidget {
       body: child,
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
-          color: AppTheme.surface,
+          color: Theme.of(context).colorScheme.surface,
           boxShadow: [
             BoxShadow(
-              color: AppTheme.primary.withOpacity(0.05),
+              color: Theme.of(context).colorScheme.primary.withOpacity(0.05),
               blurRadius: 20,
               offset: const Offset(0, -5),
             ),
@@ -39,7 +39,7 @@ class BottomNavScaffold extends StatelessWidget {
               height: 64,
               elevation: 0,
               backgroundColor: Colors.transparent,
-              indicatorColor: AppTheme.primary.withOpacity(0.05),
+              indicatorColor: Theme.of(context).colorScheme.primary.withOpacity(0.05),
               selectedIndex: getCurrentIndex(),
               labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
               onDestinationSelected: (index) {
@@ -50,25 +50,25 @@ class BottomNavScaffold extends StatelessWidget {
                   case 3: context.go('/search'); break;
                 }
               },
-              destinations: const [
+              destinations: [
                 NavigationDestination(
-                  icon: Icon(Icons.add_box_outlined, color: AppTheme.textSecondary),
-                  selectedIcon: Icon(Icons.add_box_rounded, color: AppTheme.primary),
+                  icon: Icon(Icons.add_box_outlined, color: Theme.of(context).colorScheme.onSurface.withOpacity(0.5)),
+                  selectedIcon: Icon(Icons.add_box_rounded, color: Theme.of(context).colorScheme.primary),
                   label: 'Book',
                 ),
                 NavigationDestination(
-                  icon: Icon(Icons.layers_outlined, color: AppTheme.textSecondary),
-                  selectedIcon: Icon(Icons.layers_rounded, color: AppTheme.primary),
+                  icon: Icon(Icons.layers_outlined, color: Theme.of(context).colorScheme.onSurface.withOpacity(0.5)),
+                  selectedIcon: Icon(Icons.layers_rounded, color: Theme.of(context).colorScheme.primary),
                   label: 'Queue',
                 ),
                 NavigationDestination(
-                  icon: Icon(Icons.event_note_outlined, color: AppTheme.textSecondary),
-                  selectedIcon: Icon(Icons.event_note_rounded, color: AppTheme.primary),
+                  icon: Icon(Icons.event_note_outlined, color: Theme.of(context).colorScheme.onSurface.withOpacity(0.5)),
+                  selectedIcon: Icon(Icons.event_note_rounded, color: Theme.of(context).colorScheme.primary),
                   label: 'Bookings',
                 ),
                 NavigationDestination(
-                  icon: Icon(Icons.search_rounded, color: AppTheme.textSecondary),
-                  selectedIcon: Icon(Icons.search_rounded, color: AppTheme.primary),
+                  icon: Icon(Icons.search_rounded, color: Theme.of(context).colorScheme.onSurface.withOpacity(0.5)),
+                  selectedIcon: Icon(Icons.search_rounded, color: Theme.of(context).colorScheme.primary),
                   label: 'Search',
                 ),
               ],

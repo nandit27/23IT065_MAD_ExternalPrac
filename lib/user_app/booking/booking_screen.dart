@@ -129,9 +129,9 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
               ),
               child: const Icon(Icons.check_rounded, color: AppTheme.success, size: 48)
                   .animate()
-                  .scale(duration: 600.ms, curve: Curves.elasticOut)
-                  .rotate(begin: -0.5, end: 0),
-            ).animate().scale(duration: 400.ms, curve: Curves.backOut),
+                   .scale(duration: 600.ms, curve: Curves.elasticOut)
+                   .rotate(begin: -0.5, end: 0),
+             ).animate().scale(duration: 400.ms, curve: Curves.easeOutBack),
             const SizedBox(height: 24),
             Text('Booking Confirmed!', style: Theme.of(context).textTheme.displayMedium)
                 .animate()

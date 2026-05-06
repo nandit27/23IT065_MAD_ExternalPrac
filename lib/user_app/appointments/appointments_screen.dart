@@ -88,9 +88,9 @@ class _AppointmentsScreenState extends ConsumerState<AppointmentsScreen> with Si
               decoration: BoxDecoration(
                 color: Theme.of(context).colorScheme.primary.withOpacity(0.05),
                 shape: BoxShape.circle,
-              ),
-              child: Icon(Icons.event_note_rounded, size: 48, color: Theme.of(context).colorScheme.onSurface.withOpacity(0.3)),
-            ).animate().scale(duration: 400.ms, curve: Curves.backOut),
+               ),
+               child: Icon(Icons.event_note_rounded, size: 48, color: Theme.of(context).colorScheme.onSurface.withOpacity(0.3)),
+             ).animate().scale(duration: 400.ms, curve: Curves.easeOutBack),
             const SizedBox(height: 24),
             Text('No Bookings', style: Theme.of(context).textTheme.headlineMedium)
                 .animate().fadeIn().slideY(begin: 0.2, end: 0),
